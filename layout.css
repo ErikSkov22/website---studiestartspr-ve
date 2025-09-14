@@ -1,0 +1,182 @@
+main {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/************* forside **************/
+@media (min-width: 840px) {
+  .grid_2-1 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+  }
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .order {
+    order: -1;
+  }
+  .macbook {
+    margin-bottom: 15px;
+  }
+}
+/************* operativsystemer ************/
+@media (min-width: 840px) {
+  .grid_5-3 {
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+    gap: 20px;
+  }
+  .grid_2-3 {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 20px;
+  }
+  .grid_2-3 h2 {
+    margin-top: 0;
+  }
+  .grid_3-2 {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 20px;
+  }
+  .order {
+    order: -1;
+  }
+}
+
+/************** komponenter *************/
+@media (min-width: 840px) {
+  .grid_1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+.flex_col {
+  display: flex;
+  flex-direction: column;
+}
+.flex_col > :last-child {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+@media (max-width: 840px) {
+  img {
+    margin-top: 10px;
+  }
+}
+
+/*************** galleri tekst **************/
+@media (min-width: 840px) {
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .grid_1-1 h2 {
+    margin-top: 0;
+  }
+
+  .grid_1-1 p {
+    max-width: 65ch;
+  }
+}
+
+/* ====== Galleri layout ====== */
+
+/* Mobil: */
+/* Mobil layout med to kolonner***/
+.grid_1-1-1-1 {
+  display: grid;
+  grid-template-columns: 1fr; /* som standard én kolonne */
+  gap: 12px;
+}
+
+/* Læg desktop og chip ved siden af hinanden */
+.desktop {
+  grid-column: 1;
+}
+
+.chip {
+  grid-column: 2;
+}
+
+/* Mobil: Lav grid til to kolonner kun for disse to */
+@media (max-width: 839px) {
+  .grid_1-1-1-1 {
+    grid-template-columns: 1fr 1fr; /* to kolonner */
+    grid-auto-rows: auto;
+  }
+
+  /* Gør kun desktop og chip side om side */
+  .desktop {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .chip {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Alle andre billeder fylder hele bredden */
+  .apple,
+  .code,
+  .macbook,
+  .keyboard {
+    grid-column: 1 / -1; /* fylder begge kolonner */
+  }
+}
+
+/**Desktop***/
+/* Desktop: layout fra 840px */
+@media (min-width: 840px) {
+  .grid_1-1-1-1 {
+    grid-template-columns: repeat(4, 1fr); /* 4 kolonner */
+    grid-auto-rows: 200px; /* ens højde på rækker */
+    gap: 20px;
+  }
+
+  .grid_1-1-1-1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* fylder cellen uden at strække */
+  }
+
+  /* Placerering af billeder i desktop*/
+  .apple {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+
+  .desktop {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .chip {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .code {
+    grid-column: 3 / span 2;
+    grid-row: 2;
+  }
+
+  .macbook {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .keyboard {
+    grid-column: 2 / span 3;
+    grid-row: 3;
+  }
+}
